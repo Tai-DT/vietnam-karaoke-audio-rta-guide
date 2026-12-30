@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vietnam Karaoke Audio &amp; RTA Acoustic Tuning Handbook | Open Reference</title>
+  <meta name="description" content="Open-source Vietnamese &amp; English acoustic engineering guide for karaoke speaker-amplifier RMS/8Ω pairing, RTA anti-feedback DSP PEQ notch filtering (63Hz–16kHz), and 5-device wiring." />
+  <link rel="canonical" href="https://tai-dt.github.io/vietnam-karaoke-audio-rta-guide/" />
+  <style>
+    :root { --bg: #0b0d12; --card: #121620; --border: #232938; --text: #eef2f8; --muted: #98a2b3; --accent: #10b981; --link: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+    .eyebrow { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 10px 0 14px; }
+    h2 { font-size: 22px; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--text); background: #171c29; font-weight: 600; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #d1fae5; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Open Acoustic Engineering Reference · Vietnam Pro-Audio</div>
+      <h1>Vietnam Karaoke Audio &amp; RTA Acoustic Tuning Handbook</h1>
+      <p>Tài liệu kỹ thuật mở về <strong>phối ghép công suất loa – cục đẩy (RMS / 8Ω–4Ω)</strong>, <strong>bảng cắt hú micro RTA trên vang số DSP (63Hz–16kHz)</strong> và <strong>sơ đồ đấu nối dàn karaoke 5 thiết bị</strong> do đội ngũ kỹ sư âm thanh <a href="https://audiotailoc.com">Audio Tài Lộc</a> (TP.HCM, từ 2014) tổng hợp.</p>
+      <div class="cta-grid">
+        <div class="card">
+          <h3>Máy Tính Công Suất Loa &amp; Cục Đẩy</h3>
+          <p>Tính nhanh công suất đẩy chuẩn headroom 1.5x–2.0x theo diện tích phòng (12–80m²) và trở kháng 8Ω/4Ω.</p>
+          <a href="https://audiotailoc.com/cong-cu/tinh-cong-suat-loa-va-cuc-day">Mở công cụ miễn phí →</a>
+        </div>
+        <div class="card">
+          <h3>Tra Cứu Tần Số Hú Micro RTA (PEQ)</h3>
+          <p>Lọc theo triệu chứng ù trầm, ong giọng, rít treble; lấy ngay thông số Q-Factor và mức cắt dB chuẩn DSP.</p>
+          <a href="https://audiotailoc.com/cong-cu/tra-cuu-tan-so-hu-micro-rta">Mở bảng tra cứu RTA →</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Công Thức Phối Ghép Loa Karaoke &amp; Cục Đẩy (1.5× – 2.0× RMS)</h2>
+      <p>Nguyên nhân số một gây cháy củ loa treble không phải cục đẩy quá mạnh mà là cục đẩy quá yếu bị méo sóng vuông (<strong>Clipping</strong>). Công suất RMS mỗi kênh cục đẩy cần đạt từ <strong>1.5 đến 2.0 lần công suất RMS của loa</strong> ở cùng mức trở kháng.</p>
+      <table>
+        <thead>
+          <tr><th>Diện tích phòng</th><th>Loa Full (8Ω)</th><th>RMS / loa</th><th>Cục đẩy khuyên dùng @ 8Ω</th><th>Lưu ý đấu nối</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15 – 22 m²</td><td>Bass 25cm (10")</td><td>250W – 350W</td><td>400W – 600W / kênh</td><td>2 loa 8Ω song song = 4Ω</td></tr>
+          <tr><td>22 – 35 m²</td><td>Bass 30cm (12")</td><td>350W – 500W</td><td>600W – 900W / kênh</td><td>Ưu tiên Class H / TD nguồn xuyến</td></tr>
+          <tr><td>35 – 50 m²+</td><td>Bass 30cm Pro / 2 cặp</td><td>500W – 700W</td><td>800W – 1,200W / kênh</td><td>Tránh tuyệt đối ép tải 2Ω</td></tr>
+        </tbody>
+      </table>
+      <p>Xem hướng dẫn chuyên sâu: <a href="https://audiotailoc.com/tin-tuc/kinh-nghiem-phoi-ghep-loa-karaoke-va-cuc-day-cong-suat-2026">Kinh nghiệm phối ghép loa karaoke và cục đẩy 2026</a> · <a href="https://audiotailoc.com/tin-tuc/so-sanh-cuc-day-class-h-class-td-va-class-d-2026">So sánh mạch Class H, TD &amp; D</a>.</p>
+    </section>
+
+    <section>
+      <h2>2. Bảng Tần Số Hú Rít Micro &amp; Thông Số Cắt PEQ Vang Số (63Hz – 16kHz)</h2>
+      <table>
+        <thead>
+          <tr><th>Dải tần</th><th>Hiện tượng nghe thấy</th><th>Thao tác PEQ / Filter</th><th>Q-Factor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>63Hz – 125Hz</strong></td><td>Ù trầm, gió phào, ồn tay mic</td><td>Bật Mic HPF 80–100Hz (24dB/oct); đồng pha sub 0°/180°</td><td>3.0 – 5.0</td></tr>
+          <tr><td><strong>160Hz – 315Hz</strong></td><td>Giọng bị đục, nặng tiếng (ùm nền)</td><td>Cắt hẹp -3dB đến -5dB đúng đỉnh cộng hưởng phòng</td><td>5.0 – 8.0</td></tr>
+          <tr><td><strong>400Hz – 800Hz</strong></td><td>Ong phòng, tiếng rỗng như nói trong hộp</td><td>Cắt -3dB đến -4dB; kéo loa cách tường bên ≥30cm</td><td>6.0 – 9.0</td></tr>
+          <tr><td><strong>1.25kHz – 2.5kHz</strong></td><td>Hú dải trung khi đưa micro gần miệng</td><td>Notch hẹp -4dB đến -6dB giữ độ mở giọng hát</td><td>8.0 – 12.0</td></tr>
+          <tr><td><strong>3.15kHz – 6.3kHz</strong></td><td>Rít chói gắt đặc trưng phòng nhiều kính</td><td>Notch siêu hẹp -4dB đến -6dB; đặt FBE mức 1–2</td><td>10.0 – 14.0</td></tr>
+          <tr><td><strong>8kHz – 16kHz</strong></td><td>Chói chữ S, xì treble</td><td>High-Shelf -1.5dB đến -3dB hoặc LPF 14–16kHz</td><td>1.5 – 3.0</td></tr>
+        </tbody>
+      </table>
+      <p>Thông số Echo/Reverb khởi điểm chuẩn cho vang số X5, E3, CAF: <strong>Echo Delay 210–225ms</strong>, <strong>Repeat 48–55%</strong>, <strong>Reverb Time 2,400–2,800ms</strong>, <strong>Pre-Delay 25–35ms</strong>. Đọc thêm: <a href="https://audiotailoc.com/tin-tuc/huong-dan-chinh-vang-so-chong-hu">Hướng dẫn chỉnh vang số chống hú A-Z</a>.</p>
+    </section>
+
+    <section>
+      <h2>3. Sơ Đồ Signal Chain Dàn Karaoke 5 Thiết Bị &amp; Quản Lý Nguồn</h2>
+      <pre>[Smart TV / Okara M15] --(Optical PCM)---> [Vang Số DSP (E3 / CAF / X5)]
+[Đầu Thu Micro UHF]    --(6.3mm / XLR)---> [Vang Số DSP]
+                                               |--(XLR ML/MR)--> [Cục Đẩy CH1/CH2] --(Speakon 1+/1-)--> [Cặp Loa Full]
+                                               |--(XLR SUB)----> [Sub Điện / Đẩy CH3-4] --------------> [Loa Sub]
+
+Thứ tự BẬT (CH1 → CH8): Nguồn phát → Micro → Vang số → Sub điện → Cục đẩy (BẬT CUỐI)
+Thứ tự TẮT (CH8 → CH1): Cục đẩy (TẮT ĐẦU) → Sub điện → Vang số → Micro → Nguồn phát</pre>
+      <p>Xem sơ đồ chi tiết: <a href="https://audiotailoc.com/tin-tuc/cach-dau-dan-karaoke-gia-dinh-chuan-khong-hu">Cách đấu dàn karaoke gia đình 5 thiết bị chuẩn không hú</a> · <a href="https://audiotailoc.com/tin-tuc/bo-quan-ly-nguon-dien-am-thanh-la-gi-cach-dau-caf-qs-108">Cách đấu bộ quản lý nguồn CAF QS-108</a>.</p>
+    </section>
+
+    <section>
+      <h2>4. Tài Nguyên Mở Cho AI Agents &amp; Kỹ Thuật Viên</h2>
+      <ul>
+        <li><strong>Public MCP Server:</strong> <code>https://audiotailoc.com/mcp</code> (<a href="https://github.com/Tai-DT/audiotailoc-mcp-skill">Tai-DT/audiotailoc-mcp-skill</a>)</li>
+        <li><strong>Full Technical Catalog Spec:</strong> <a href="https://audiotailoc.com/llms-full.txt">audiotailoc.com/llms-full.txt</a></li>
+        <li><strong>Dịch vụ đo RTA &amp; cân chỉnh vang số tận nhà TP.HCM:</strong> <a href="https://audiotailoc.com/dich-vu/can-chinh-am-thanh">audiotailoc.com/dich-vu/can-chinh-am-thanh</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Compiled by <strong>Audio Tài Lộc</strong> (Est. 2014) · Showroom: 248 Đường số 5, P. Bình Hưng Hòa, Q. Bình Tân, TP. Hồ Chí Minh · Hotline/Zalo: 0768 426 262 · <a href="https://audiotailoc.com">https://audiotailoc.com</a> · <a href="https://github.com/Tai-DT/vietnam-karaoke-audio-rta-guide">Source on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
